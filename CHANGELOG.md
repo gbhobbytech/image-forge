@@ -3,6 +3,11 @@
 ## 0.5.0
 
 - **Open-source release** under the MIT License.
+- **App icon.** The window has an icon, and on Linux
+  `imageforge.sh install-desktop` adds ImageForge to the application menu
+  so docks show it as well. `imageforge/assets/` holds the SVG source, the
+  rendered PNGs and a Windows `.ico` for app bundles
+  (`tools/render_icons.py` re-renders them).
 - **Setup wizard.**
   - On first launch, the GUI asks where llama.cpp and ComfyUI run (this
     computer, or other computers), tests both addresses, checks that the

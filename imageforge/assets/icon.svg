@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- ImageForge app icon: a framed picture with a forge spark.
+       Colours follow the Enlighten UI light palette (primary teal,
+       copper accent). Rendered to PNG/ICO by tools/render_icons.py. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14838E"/>
+      <stop offset="1" stop-color="#08464E"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD58A"/>
+      <stop offset="1" stop-color="#D9893F"/>
+    </linearGradient>
+    <clipPath id="photo">
+      <rect x="110" y="182" width="236" height="186" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Tile -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#tile)"/>
+
+  <!-- Picture frame -->
+  <rect x="92" y="164" width="272" height="222" rx="30" fill="#F4F6F8"/>
+  <g clip-path="url(#photo)">
+    <rect x="110" y="182" width="236" height="186" fill="#DCE8EB"/>
+    <circle cx="176" cy="236" r="24" fill="#E39A55"/>
+    <polygon points="96,380 196,262 262,330 300,296 360,380" fill="#6FAAB0"/>
+    <polygon points="150,380 252,270 360,380" fill="#0D6670"/>
+  </g>
+
+  <!-- Sparks (outlined in the tile colour so they read over the frame) -->
+  <path d="M370,62 Q370,150 458,150 Q370,150 370,238 Q370,150 282,150 Q370,150 370,62 Z"
+        fill="#0B5962" stroke="#0B5962" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M370,62 Q370,150 458,150 Q370,150 370,238 Q370,150 282,150 Q370,150 370,62 Z"
+        fill="url(#spark)"/>
+  <path d="M438,226 Q438,262 474,262 Q438,262 438,298 Q438,262 402,262 Q438,262 438,226 Z"
+        fill="url(#spark)"/>
+</svg>

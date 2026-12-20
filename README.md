@@ -1,4 +1,4 @@
-# ImageForge
+# <img src="imageforge/assets/icon-128.png" alt="" width="48" align="top"> ImageForge
 
 Autonomous, entirely local image generation, evaluation and iterative
 refinement. You describe what you want. ImageForge plans it, generates
@@ -77,6 +77,12 @@ use the same questions in the terminal:
 
 On Windows, run `python -m imageforge gui` (and so on) from the project
 folder instead of `./imageforge.sh`.
+
+**Linux application menu.** `./imageforge.sh install-desktop` adds
+ImageForge to your application menu with its icon, so docks and task bars
+show the right icon too. It writes only to `~/.local/share` (a launcher in
+`applications/` and the icon in `icons/hicolor/`); `--remove` takes it out
+again. Run it again if you move the project folder.
 
 ## Running the servers
 
@@ -449,10 +455,12 @@ imageforge/
   storage.py        run-folder usage, pruning, Keep markers
   sizes.py          image size presets
   labels.py         short GPU and model names for display
+  desktop.py        window icon, Linux launcher (install-desktop)
+  assets/           app icon: icon.svg, rendered PNGs, imageforge.ico
   _vendor/          pinned Enlighten UI (and its licence)
 workflows/          bundled templates + source canvas JSON
 tests/              unittest suite
-tools/              vendor_enlighten_ui.py
+tools/              vendor_enlighten_ui.py, render_icons.py
 docs/               screenshots used in this README
 ```
 

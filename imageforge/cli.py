@@ -7,6 +7,7 @@
     python3 -m imageforge convert-workflow CANVAS.json --kind txt2img --name N
     python3 -m imageforge gui
     python3 -m imageforge setup            # where llama.cpp and ComfyUI run
+    python3 -m imageforge install-desktop [--remove]   # Linux menu + icon
     python3 -m imageforge cleanup [--older-than DAYS] [--delete-runs] [--yes]
     python3 -m imageforge keep RUN_ID [--remove]
 
@@ -34,7 +35,7 @@ from .config import display_names, load_config, migrate_legacy_config
 log = logging.getLogger("imageforge.cli")
 
 COMMANDS = {"run", "check", "workflows", "convert-workflow", "gui",
-            "cleanup", "keep", "setup"}
+            "cleanup", "keep", "setup", "install-desktop"}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -101,6 +102,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("gui", help="open the graphical interface")
     sub.add_parser("setup", help="set where llama.cpp and ComfyUI run "
                                  "(questions in the terminal)")
+    di = sub.add_parser("install-desktop",
+                        help="Linux: add ImageForge and its icon to the "
+                             "application menu")
+    di.add_argument("--remove", action="store_true",
+                    help="remove the launcher and icon again")
 
     cl = sub.add_parser("cleanup", help="show storage use and remove old "
                                         "run data (preview unless --yes)")
@@ -149,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command is None:
         build_parser().print_help()
         return 2
+    if args.command == "install-desktop":
+        return cmd_install_desktop(args)
     if args.config is None:
         try:
             moved = migrate_legacy_config()
@@ -428,6 +436,30 @@ def cmd_keep(args, cfg: dict) -> int:
         return 2
     print(("No longer protected: " if args.remove else "Protected from "
            "cleanup: ") + str(path))
+    return 0
+
+
+# --------------------------------------------------------------- desktop
+
+def cmd_install_desktop(args) -> int:
+    from . import desktop
+    if not desktop.supported():
+        log.error("install-desktop is for Linux desktops; on Windows and "
+                  "macOS the icon comes with the app bundle")
+        return 2
+    try:
+        if args.remove:
+            removed = desktop.remove_desktop()
+            print(f"Removed {len(removed)} file(s)." if removed
+                  else "Nothing to remove.")
+            return 0
+        written = desktop.install_desktop()
+    except OSError as exc:
+        log.error("%s", exc)
+        return 1
+    print(f"Installed the launcher {desktop.desktop_file_path()}")
+    print(f"and {len(written) - 1} icon file(s). ImageForge is now in the "
+          "application menu (log out and in if the icon doesn't appear).")
     return 0
 
 

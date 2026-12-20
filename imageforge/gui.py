@@ -1415,11 +1415,15 @@ def photo_from_file(path: str, max_side: int
 
 
 def main(cfg: dict) -> int:
+    from .desktop import TK_CLASS_NAME, set_window_icon
     try:
-        root = tk.Tk()
+        # The class name lets Linux docks match the window to the launcher
+        # installed by `imageforge install-desktop`.
+        root = tk.Tk(className=TK_CLASS_NAME)
     except tk.TclError as exc:
         print(f"Cannot open a window (no display?): {exc}", file=sys.stderr)
         return 2
+    set_window_icon(root)
     app = ImageForgeApp(root, cfg)
     if cfg.get("_config_path") is None:
         # First run: no settings saved yet.

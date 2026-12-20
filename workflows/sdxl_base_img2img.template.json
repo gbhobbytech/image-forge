@@ -1,0 +1,293 @@
+{
+  "format": "imageforge-workflow-template/1",
+  "name": "sdxl_base_img2img",
+  "capabilities": [
+    "img2img"
+  ],
+  "model_family": "sdxl",
+  "description": "SDXL base image-to-image with lanczos centre-crop resize (manually verified, denoise 0.45)",
+  "inputs": {
+    "source_image": true,
+    "mask": false
+  },
+  "source": {
+    "file": "SDXL_Base_IMG2IMG_v1.json",
+    "sha256": "ca77644ff4163cc55563ea2e03cbed497be403365f974030e2f6da6459cc8c51"
+  },
+  "requires": {
+    "nodes": [
+      "CLIPTextEncode",
+      "CheckpointLoaderSimple",
+      "ImageScale",
+      "KSampler",
+      "LoadImage",
+      "SaveImage",
+      "VAEDecode",
+      "VAEEncode"
+    ],
+    "models": {
+      "checkpoints": [
+        "sd_xl_base_1.0.safetensors"
+      ]
+    }
+  },
+  "parameters": {
+    "seed": {
+      "type": "int",
+      "targets": [
+        [
+          "5",
+          "seed"
+        ]
+      ],
+      "default": 42
+    },
+    "steps": {
+      "type": "int",
+      "targets": [
+        [
+          "5",
+          "steps"
+        ]
+      ],
+      "default": 24
+    },
+    "cfg": {
+      "type": "float",
+      "targets": [
+        [
+          "5",
+          "cfg"
+        ]
+      ],
+      "default": 6.5
+    },
+    "sampler_name": {
+      "type": "string",
+      "targets": [
+        [
+          "5",
+          "sampler_name"
+        ]
+      ],
+      "default": "dpmpp_2m"
+    },
+    "scheduler": {
+      "type": "string",
+      "targets": [
+        [
+          "5",
+          "scheduler"
+        ]
+      ],
+      "default": "karras"
+    },
+    "denoise": {
+      "type": "float",
+      "targets": [
+        [
+          "5",
+          "denoise"
+        ]
+      ],
+      "default": 0.45
+    },
+    "positive_prompt": {
+      "type": "string",
+      "targets": [
+        [
+          "2",
+          "text"
+        ]
+      ],
+      "default": "A cinematic photograph of the same vintage red car, parked outside a rural Australian workshop at golden hour, warm sunset lighting, realistic reflections, preserve the original composition"
+    },
+    "negative_prompt": {
+      "type": "string",
+      "targets": [
+        [
+          "3",
+          "text"
+        ]
+      ],
+      "default": "blurry, distorted, low quality, duplicate objects, text, watermark, oversaturated"
+    },
+    "width": {
+      "type": "int",
+      "targets": [
+        [
+          "9",
+          "width"
+        ]
+      ],
+      "default": 768
+    },
+    "height": {
+      "type": "int",
+      "targets": [
+        [
+          "9",
+          "height"
+        ]
+      ],
+      "default": 768
+    },
+    "source_image": {
+      "type": "image",
+      "targets": [
+        [
+          "4",
+          "image"
+        ]
+      ],
+      "default": null
+    },
+    "filename_prefix": {
+      "type": "string",
+      "targets": [
+        [
+          "7",
+          "filename_prefix"
+        ]
+      ],
+      "default": "sdxl_base_img2img"
+    }
+  },
+  "workflow": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "sd_xl_base_1.0.safetensors"
+      },
+      "_meta": {
+        "title": "SDXL Base - Model"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A cinematic photograph of the same vintage red car, parked outside a rural Australian workshop at golden hour, warm sunset lighting, realistic reflections, preserve the original composition",
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "_meta": {
+        "title": "Positive Prompt"
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "blurry, distorted, low quality, duplicate objects, text, watermark, oversaturated",
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "_meta": {
+        "title": "Negative Prompt"
+      }
+    },
+    "4": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": ""
+      },
+      "_meta": {
+        "title": "Source Image - Upload"
+      }
+    },
+    "9": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "upscale_method": "lanczos",
+        "width": 768,
+        "height": 768,
+        "crop": "center",
+        "image": [
+          "4",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Resize Source - Centre Crop"
+      }
+    },
+    "8": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "9",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Encode Source Image"
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 42,
+        "steps": 24,
+        "cfg": 6.5,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 0.45,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "8",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "SDXL Sampling"
+      }
+    },
+    "6": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Decode Image"
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "sdxl_base_img2img",
+        "images": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "ImageForge - Output"
+      }
+    }
+  }
+}

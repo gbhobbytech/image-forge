@@ -1,0 +1,251 @@
+{
+  "format": "imageforge-workflow-template/1",
+  "name": "sdxl_base_txt2img",
+  "capabilities": [
+    "txt2img"
+  ],
+  "model_family": "sdxl",
+  "description": "SDXL base text-to-image (manually verified, 768x768, 24 steps)",
+  "inputs": {
+    "source_image": false,
+    "mask": false
+  },
+  "source": {
+    "file": "SDXL_Base_TXT2IMG_v1.json",
+    "sha256": "56667d92a603cade0c06a698d3017de8c63103d91cd1116c792ffd0978a58966"
+  },
+  "requires": {
+    "nodes": [
+      "CLIPTextEncode",
+      "CheckpointLoaderSimple",
+      "EmptyLatentImage",
+      "KSampler",
+      "SaveImage",
+      "VAEDecode"
+    ],
+    "models": {
+      "checkpoints": [
+        "sd_xl_base_1.0.safetensors"
+      ]
+    }
+  },
+  "parameters": {
+    "seed": {
+      "type": "int",
+      "targets": [
+        [
+          "5",
+          "seed"
+        ]
+      ],
+      "default": 42
+    },
+    "steps": {
+      "type": "int",
+      "targets": [
+        [
+          "5",
+          "steps"
+        ]
+      ],
+      "default": 24
+    },
+    "cfg": {
+      "type": "float",
+      "targets": [
+        [
+          "5",
+          "cfg"
+        ]
+      ],
+      "default": 6.5
+    },
+    "sampler_name": {
+      "type": "string",
+      "targets": [
+        [
+          "5",
+          "sampler_name"
+        ]
+      ],
+      "default": "dpmpp_2m"
+    },
+    "scheduler": {
+      "type": "string",
+      "targets": [
+        [
+          "5",
+          "scheduler"
+        ]
+      ],
+      "default": "karras"
+    },
+    "denoise": {
+      "type": "float",
+      "targets": [
+        [
+          "5",
+          "denoise"
+        ]
+      ],
+      "default": 1.0
+    },
+    "positive_prompt": {
+      "type": "string",
+      "targets": [
+        [
+          "2",
+          "text"
+        ]
+      ],
+      "default": "A cinematic photograph of a vintage red car parked outside an Australian country workshop, warm afternoon light, realistic detail, sharp focus"
+    },
+    "negative_prompt": {
+      "type": "string",
+      "targets": [
+        [
+          "3",
+          "text"
+        ]
+      ],
+      "default": "blurry, distorted, low quality, duplicate objects, text, watermark, oversaturated"
+    },
+    "width": {
+      "type": "int",
+      "targets": [
+        [
+          "4",
+          "width"
+        ]
+      ],
+      "default": 768
+    },
+    "height": {
+      "type": "int",
+      "targets": [
+        [
+          "4",
+          "height"
+        ]
+      ],
+      "default": 768
+    },
+    "filename_prefix": {
+      "type": "string",
+      "targets": [
+        [
+          "7",
+          "filename_prefix"
+        ]
+      ],
+      "default": "sdxl_base_txt2img"
+    }
+  },
+  "workflow": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "sd_xl_base_1.0.safetensors"
+      },
+      "_meta": {
+        "title": "SDXL Base - Model"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A cinematic photograph of a vintage red car parked outside an Australian country workshop, warm afternoon light, realistic detail, sharp focus",
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "_meta": {
+        "title": "Positive Prompt"
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "blurry, distorted, low quality, duplicate objects, text, watermark, oversaturated",
+        "clip": [
+          "1",
+          1
+        ]
+      },
+      "_meta": {
+        "title": "Negative Prompt"
+      }
+    },
+    "4": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 768,
+        "height": 768,
+        "batch_size": 1
+      },
+      "_meta": {
+        "title": "Image Dimensions"
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 42,
+        "steps": 24,
+        "cfg": 6.5,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "4",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "SDXL Sampling"
+      }
+    },
+    "6": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Decode Image"
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "sdxl_base_txt2img",
+        "images": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "ImageForge - Output"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Required
+requests>=2.25
+
+# Optional: faster pixel hashing, and JPEG/WebP starting images.
+# Pillow>=9
+
+# The graphical interface also needs Tk, which comes with Python on Windows
+# and macOS. On Debian/Ubuntu install it with: sudo apt install python3-tk
